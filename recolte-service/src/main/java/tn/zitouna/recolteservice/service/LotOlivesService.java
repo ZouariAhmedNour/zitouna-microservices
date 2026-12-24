@@ -54,6 +54,15 @@ public class LotOlivesService {
         return mapper.toResponse(lotRepository.save(lot));
     }
 
+    /** Appelée par le service Trituration. Hibernate enregistre le nouveau statut. */
+    @Transactional
+    public LotResponse presser(Long id) {
+        LotOlives lot = lotRepository.findById(id)
+                .orElseThrow(() -> new RessourceIntrouvableException("Lot introuvable : " + id));
+        lot.presser();
+        return mapper.toResponse(lot);
+    }
+
     /** Code de traçabilité lisible, par exemple LOT-2026-A1B2C3D4. */
     private String genererCode(LocalDate dateRecolte) {
         String suffixe = UUID.randomUUID().toString().substring(0, 8).toUpperCase();

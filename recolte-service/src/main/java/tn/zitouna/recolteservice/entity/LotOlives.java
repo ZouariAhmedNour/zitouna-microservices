@@ -11,6 +11,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import tn.zitouna.recolteservice.exception.ConflitException;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -59,6 +60,14 @@ public class LotOlives {
         this.dateRecolte = dateRecolte;
         this.verger = verger;
         this.statut = StatutLot.RECOLTE;
+    }
+
+    /** Un lot ne peut être pressé qu'une seule fois. */
+    public void presser() {
+        if (statut != StatutLot.RECOLTE) {
+            throw new ConflitException("Le lot " + code + " n'est plus disponible : " + statut);
+        }
+        this.statut = StatutLot.PRESSE;
     }
 
     public Long getId() { return id; }
