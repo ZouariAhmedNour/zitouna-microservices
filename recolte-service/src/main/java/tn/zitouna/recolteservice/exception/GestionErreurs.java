@@ -18,6 +18,11 @@ public class GestionErreurs {
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());
     }
 
+    @ExceptionHandler(ConflitException.class)
+    public ProblemDetail conflit(ConflitException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ProblemDetail donneesInvalides(MethodArgumentNotValidException e) {
         Map<String, String> champs = new LinkedHashMap<>();

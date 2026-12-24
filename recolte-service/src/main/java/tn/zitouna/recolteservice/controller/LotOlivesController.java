@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -45,5 +46,11 @@ public class LotOlivesController {
     @Operation(summary = "Déclarer un lot récolté")
     public LotResponse creer(@Valid @RequestBody LotRequest request) {
         return lotService.creer(request);
+    }
+
+    @PutMapping("/{id}/presser")
+    @Operation(summary = "Marquer un lot comme pressé (appelé par Trituration)")
+    public LotResponse presser(@PathVariable Long id) {
+        return lotService.presser(id);
     }
 }
