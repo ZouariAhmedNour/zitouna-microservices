@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: zitouna-postgres
+    environment:
+      POSTGRES_USER: zitouna
+      POSTGRES_PASSWORD: zitouna
+    ports:
+      - "5433:5432" # 5433 évite un conflit avec un PostgreSQL déjà installé
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  postgres-data:
