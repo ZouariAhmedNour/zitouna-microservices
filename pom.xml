@@ -23,6 +23,7 @@
         <module>recolte-service</module>
         <module>trituration-service</module>
         <module>qualite-service</module>
+        <module>notification-service</module>
         <module>gateway-service</module>
     </modules>
 
@@ -31,6 +32,8 @@
         <java.version>21</java.version>
         <spring-cloud.version>2026.0.0</spring-cloud.version>
         <springdoc.version>3.3.0</springdoc.version>
+        <openpdf.version>3.0.6</openpdf.version>
+        <zxing.version>3.5.3</zxing.version>
     </properties>
 
     <dependencyManagement>
