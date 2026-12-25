@@ -1,0 +1,123 @@
+{
+  "realm": "zitouna",
+  "displayName": "Zitouna",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": true,
+  "loginWithEmailAllowed": true,
+  "internationalizationEnabled": true,
+  "supportedLocales": [
+    "fr",
+    "en"
+  ],
+  "defaultLocale": "fr",
+  "accessTokenLifespan": 3600,
+  "roles": {
+    "realm": [
+      {
+        "name": "PRODUCTEUR",
+        "description": "Déclare ses vergers et ses récoltes"
+      },
+      {
+        "name": "MOULINIER",
+        "description": "Presse les lots d'olives"
+      },
+      {
+        "name": "LABORANTIN",
+        "description": "Analyse les huiles"
+      },
+      {
+        "name": "default-roles-zitouna",
+        "description": "Rôles donnés à l'inscription",
+        "composite": true,
+        "composites": {
+          "realm": [
+            "PRODUCTEUR"
+          ]
+        }
+      }
+    ]
+  },
+  "defaultRole": {
+    "name": "default-roles-zitouna",
+    "description": "Rôles donnés à l'inscription",
+    "composite": true,
+    "clientRole": false
+  },
+  "clients": [
+    {
+      "clientId": "zitouna-swagger",
+      "name": "Swagger de Zitouna",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:8080/*"
+      ],
+      "webOrigins": [
+        "http://localhost:8080"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "producteur",
+      "email": "hedi@example.com",
+      "firstName": "Hedi",
+      "lastName": "Trabelsi",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "zitouna",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "PRODUCTEUR"
+      ]
+    },
+    {
+      "username": "moulinier",
+      "email": "karim@example.com",
+      "firstName": "Karim",
+      "lastName": "Jaziri",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "zitouna",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "MOULINIER"
+      ]
+    },
+    {
+      "username": "laborantin",
+      "email": "amira@example.com",
+      "firstName": "Amira",
+      "lastName": "Gharbi",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "zitouna",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "LABORANTIN"
+      ]
+    }
+  ]
+}
