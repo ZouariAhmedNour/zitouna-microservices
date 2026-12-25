@@ -70,6 +70,20 @@ public class LotOlives {
         this.statut = StatutLot.PRESSE;
     }
 
+    /**
+     * Termine le cycle de vie du lot après l'analyse de son huile.
+     * Un message reçu deux fois est sans effet.
+     */
+    public void cloturer(boolean certifie) {
+        if (statut == StatutLot.CERTIFIE || statut == StatutLot.DECLASSE) {
+            return;
+        }
+        if (statut != StatutLot.PRESSE) {
+            throw new ConflitException("Le lot " + code + " n'a pas encore été pressé");
+        }
+        this.statut = certifie ? StatutLot.CERTIFIE : StatutLot.DECLASSE;
+    }
+
     public Long getId() { return id; }
     public String getCode() { return code; }
     public Variete getVariete() { return variete; }

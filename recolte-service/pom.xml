@@ -42,6 +42,12 @@
 			<scope>runtime</scope>
 		</dependency>
 
+		<!-- Communication asynchrone (RabbitMQ) -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-rabbitmq</artifactId>
+		</dependency>
+
 		<!-- Discovery et Config -->
 		<dependency>
 			<groupId>org.springframework.cloud</groupId>
