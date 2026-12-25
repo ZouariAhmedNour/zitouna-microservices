@@ -22,6 +22,7 @@
         <module>config-service</module>
         <module>recolte-service</module>
         <module>trituration-service</module>
+        <module>qualite-service</module>
         <module>gateway-service</module>
     </modules>
 

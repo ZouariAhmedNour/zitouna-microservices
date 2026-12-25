@@ -63,6 +63,14 @@ public class LotOlivesService {
         return mapper.toResponse(lot);
     }
 
+    /** Appelée à la réception d'un message du service Qualité. */
+    @Transactional
+    public void cloturer(Long id, boolean certifie) {
+        lotRepository.findById(id)
+                .orElseThrow(() -> new RessourceIntrouvableException("Lot introuvable : " + id))
+                .cloturer(certifie);
+    }
+
     /** Code de traçabilité lisible, par exemple LOT-2026-A1B2C3D4. */
     private String genererCode(LocalDate dateRecolte) {
         String suffixe = UUID.randomUUID().toString().substring(0, 8).toUpperCase();
