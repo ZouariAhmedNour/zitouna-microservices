@@ -29,5 +29,18 @@ services:
       - "1025:1025" # envoi des emails (SMTP)
       - "8025:8025" # interface web
 
+  # Comptes, inscription, connexion et création des JWT
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    container_name: zitouna-keycloak
+    command: start-dev --import-realm
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    ports:
+      - "8180:8080"
+    volumes:
+      - ./docker/keycloak/zitouna-realm.json:/opt/keycloak/data/import/zitouna-realm.json
+
 volumes:
   postgres-data:
