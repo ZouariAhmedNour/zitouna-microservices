@@ -1,6 +1,7 @@
 package tn.zitouna.qualiteservice.entity;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -24,16 +25,22 @@ public class Certificat {
     @Column(nullable = false)
     private LocalDate dateEmission;
 
+    /** Vide pour les certificats créés avant l'ajout de la page publique. */
+    @Embedded
+    private OrigineHuile origine;
+
     /** Constructeur vide exigé par JPA. */
     protected Certificat() {
     }
 
-    public Certificat(String numero, LocalDate dateEmission) {
+    public Certificat(String numero, LocalDate dateEmission, OrigineHuile origine) {
         this.numero = numero;
         this.dateEmission = dateEmission;
+        this.origine = origine;
     }
 
     public Long getId() { return id; }
     public String getNumero() { return numero; }
     public LocalDate getDateEmission() { return dateEmission; }
+    public OrigineHuile getOrigine() { return origine; }
 }

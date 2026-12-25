@@ -9,9 +9,11 @@ import tn.zitouna.qualiteservice.client.RecolteClient;
 import tn.zitouna.qualiteservice.client.TriturationClient;
 import tn.zitouna.qualiteservice.dto.AnalyseRequest;
 import tn.zitouna.qualiteservice.dto.AnalyseResponse;
+import tn.zitouna.qualiteservice.dto.CertificatPublic;
 import tn.zitouna.qualiteservice.entity.Analyse;
 import tn.zitouna.qualiteservice.entity.Categorie;
 import tn.zitouna.qualiteservice.entity.Certificat;
+import tn.zitouna.qualiteservice.entity.OrigineHuile;
 import tn.zitouna.qualiteservice.exception.ConflitException;
 import tn.zitouna.qualiteservice.exception.RessourceIntrouvableException;
 import tn.zitouna.qualiteservice.messaging.AnalyseValideeEvent;
@@ -19,6 +21,7 @@ import tn.zitouna.qualiteservice.repository.AnalyseRepository;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 /** Logique métier des analyses et de la certification. */
@@ -54,6 +57,11 @@ public class AnalyseService {
                 .orElseThrow(() -> new RessourceIntrouvableException("Analyse introuvable : " + id));
     }
 
+    /** Vide si aucun certificat ne porte ce numéro. */
+    public Optional<CertificatPublic> trouverCertificat(String numero) {
+        return analyseRepository.findByCertificatNumero(numero).map(CertificatPublic::depuis);
+    }
+
     @Transactional
     public AnalyseResponse analyser(AnalyseRequest request) {
         if (analyseRepository.existsByLotHuileId(request.lotHuileId())) {
@@ -71,7 +79,8 @@ public class AnalyseService {
         Categorie categorie = classementHuile.classer(request.acidite());
         String motifRefus = motifRefus(categorie, lotHuile);
         Certificat certificat = motifRefus == null
-                ? new Certificat(genererNumero(request.dateAnalyse().getYear()), LocalDate.now())
+                ? new Certificat(genererNumero(request.dateAnalyse().getYear()), LocalDate.now(),
+                        origine(lotHuile, lotOlives))
                 : null;
 
         // 3. Enregistrement
@@ -94,6 +103,14 @@ public class AnalyseService {
             return lotHuile.motifControle();
         }
         return null;
+    }
+
+    /** Copie dans le certificat les informations destinées au consommateur. */
+    private OrigineHuile origine(LotHuileDto lotHuile, LotOlivesDto lotOlives) {
+        LotOlivesDto.VergerDto verger = lotOlives.verger();
+        return new OrigineHuile(verger.nomProducteur(), verger.nom(), verger.region(),
+                lotOlives.variete(), lotOlives.dateRecolte(), lotHuile.moulin(),
+                lotHuile.datePressage(), lotHuile.volumeLitres());
     }
 
     private AnalyseValideeEvent creerEvent(Analyse analyse, LotHuileDto lotHuile,
