@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${certificat.categorie + ' - ' + certificat.numero}">Certificat</title>
+    <style>
+        :root { --olive: #55632f; --encre: #23261b; --gris: #6b6f60; --trait: #dcdfd0; --fond: #f6f7f1; }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--fond); color: var(--encre); line-height: 1.5;
+               font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+        main { max-width: 34rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+        .marque { margin: 0 0 2rem; font-weight: 700; color: var(--olive); }
+        h1 { margin: 0 0 .5rem; font-family: Georgia, "Times New Roman", serif;
+             font-size: clamp(2rem, 8vw, 2.75rem); line-height: 1.1; font-weight: 600; }
+        .numero { margin: 0; color: var(--gris); overflow-wrap: anywhere; }
+        .acidite { margin: 2rem 0; padding: 1.25rem; background: var(--olive); color: #fff; border-radius: .5rem; }
+        .acidite strong { display: block; font-size: 2.25rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+        h2 { margin: 2.5rem 0 1rem; font-size: 1.125rem; }
+        ol { list-style: none; margin: 0; padding: 0; }
+        li { position: relative; padding: 0 0 1.5rem 1.75rem; border-left: 2px solid var(--trait); margin-left: .4rem; }
+        li:last-child { border-color: transparent; padding-bottom: 0; }
+        li::before { content: ""; position: absolute; left: -.45rem; top: .4rem; width: .8rem; height: .8rem;
+                     border-radius: 50%; background: var(--olive); }
+        time { color: var(--gris); }
+        li p { margin: 0; }
+        li p:first-child { font-weight: 600; }
+        footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--trait); color: var(--gris); }
+    </style>
+</head>
+<body>
+<main>
+    <p class="marque">Zitouna</p>
+    <h1 th:text="${certificat.categorie}">Huile d'olive extra vierge</h1>
+    <p class="numero" th:text="'Certificat ' + ${certificat.numero}">Certificat CERT-2026-A1B2C3D4</p>
+
+    <p class="acidite">
+        <strong th:text="${#numbers.formatDecimal(certificat.acidite, 1, 'NONE', 2, 'COMMA')} + ' %'">0,50 %</strong>
+        d'acidité mesurée en laboratoire
+    </p>
+
+    <h2>Le parcours de cette huile</h2>
+    <ol th:with="origine=${certificat.origine}">
+        <li th:if="${origine != null}">
+            <p>Olives récoltées</p>
+            <p th:text="${origine.nomVerger + ', ' + origine.region}">Verger El Baraka, Sousse</p>
+            <p th:text="'Par ' + ${origine.nomProducteur} + ', variété ' + ${#strings.capitalize(#strings.toLowerCase(origine.variete))}">Par Hedi Trabelsi, variété Chemlali</p>
+            <time th:text="${#temporals.format(origine.dateRecolte, 'dd/MM/yyyy')}">20/12/2026</time>
+        </li>
+        <li th:if="${origine != null}">
+            <p>Olives pressées</p>
+            <p th:text="${origine.moulin}">Moulin de Kalaa Kebira</p>
+            <p th:text="${#numbers.formatDecimal(origine.volumeLitres, 1, 'NONE', 0, 'COMMA')} + ' litres produits'">100 litres produits</p>
+            <time th:text="${#temporals.format(origine.datePressage, 'dd/MM/yyyy')}">22/12/2026</time>
+        </li>
+        <li>
+            <p>Huile analysée</p>
+            <p th:text="'Lot ' + ${certificat.codeLotHuile}">Lot HUILE-2026-A1B2C3D4</p>
+            <time th:text="${#temporals.format(certificat.dateAnalyse, 'dd/MM/yyyy')}">24/12/2026</time>
+        </li>
+        <li>
+            <p>Certificat délivré</p>
+            <time th:text="${#temporals.format(certificat.dateEmission, 'dd/MM/yyyy')}">25/12/2026</time>
+        </li>
+    </ol>
+
+    <footer>Comparez le numéro de certificat avec celui de votre document.</footer>
+</main>
+</body>
+</html>

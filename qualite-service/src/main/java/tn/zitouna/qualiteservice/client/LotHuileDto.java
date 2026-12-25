@@ -11,6 +11,7 @@ public record LotHuileDto(
         String controle,
         String motifControle,
         Long lotOlivesId,
+        String moulin,
         LocalDate datePressage
 ) {
 }

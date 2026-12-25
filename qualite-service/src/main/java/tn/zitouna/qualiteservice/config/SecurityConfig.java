@@ -31,6 +31,8 @@ public class SecurityConfig {
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(requetes -> requetes
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/error").permitAll()
+                        // Page du QR code, lue par les consommateurs sans compte
+                        .requestMatchers(HttpMethod.GET, "/certificats/*").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/analyses").hasRole("LABORANTIN")
                         .anyRequest().authenticated())
                 .oauth2ResourceServer(oauth2 -> oauth2
